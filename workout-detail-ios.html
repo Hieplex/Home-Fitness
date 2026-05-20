@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>Workout Detail - iOS</title>
+  <style>
+    :root {
+      --bg: oklch(99% 0.002 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(18% 0.012 250);
+      --muted: oklch(54% 0.012 250);
+      --border: oklch(92% 0.005 250);
+      --accent: oklch(58% 0.18 255);
+      --ok: oklch(70% 0.14 150);
+      --danger: oklch(62% 0.2 25);
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); background: radial-gradient(circle at 20% 0%, oklch(96% 0.02 255), var(--bg) 46%); color: var(--fg); }
+    .phone { width: 390px; min-height: 844px; margin: 16px auto; border: 1px solid #d5d8de; border-radius: 44px; background: #fff; overflow: hidden; position: relative; }
+    .island { width: 120px; height: 34px; background: #111; border-radius: 20px; margin: 10px auto 8px; }
+    .status { padding: 0 24px 8px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .content { padding: 0 18px 120px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 16px; }
+    .icon-btn { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    .hero { padding: 16px; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(145deg, #fff, oklch(97.8% 0.01 250)); }
+    .eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    h1 { margin: 6px 0; font: 700 29px/1.05 var(--font-display); letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .meta { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .chip { font-size: 12px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border); }
+    .module { margin-top: 14px; border: 1px solid var(--border); border-radius: 18px; padding: 14px; background: #fff; }
+    .module h2 { margin: 0 0 10px; font-size: 16px; }
+    .sets { display: grid; gap: 10px; }
+    .set-row { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+    .pill { border-radius: 999px; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border); background: #fff; min-width: 64px; text-align: center; }
+    .complete { background: color-mix(in oklch, var(--ok) 12%, white); border-color: color-mix(in oklch, var(--ok) 30%, white); color: oklch(40% 0.1 150); }
+    textarea { width: 100%; min-height: 84px; border: 1px solid var(--border); border-radius: 14px; padding: 10px; font: 400 14px var(--font-body); resize: none; }
+    .actions { position: absolute; bottom: 14px; left: 14px; right: 14px; display: grid; gap: 10px; }
+    .btn { min-height: 48px; border-radius: 14px; border: 1px solid var(--border); font-weight: 600; }
+    .btn-primary { background: var(--accent); color: white; border: none; }
+    .timer { display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+    .swap { width: 100%; text-align: left; background: #fff; padding: 12px; border: 1px dashed var(--border); border-radius: 14px; }
+    dialog { border: 1px solid var(--border); border-radius: 16px; width: 330px; }
+    .sheet-item { width: 100%; text-align: left; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 10px; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class='phone'>
+    <div class='island'></div>
+    <div class='status'><span>9:41</span><span>5G 87%</span></div>
+    <main class='content'>
+      <div class='top'><button class='icon-btn' aria-label='Back'>‹</button><button class='icon-btn' id='swapOpen'>Swap</button></div>
+      <section class='hero'>
+        <div class='eyebrow'>Lower Body • Day 2</div>
+        <h1 id='exerciseName'>Reverse Lunge</h1>
+        <p class='sub'>Keep chest tall, drive through front heel, and control the return.</p>
+        <div class='meta'>
+          <span class='chip'>3 sets</span><span class='chip'>10 reps</span><span class='chip'>Bodyweight</span><span class='chip'>~8 min</span>
+        </div>
+      </section>
+      <section class='module'>
+        <h2>Set Tracker</h2>
+        <div class='sets' id='sets'></div>
+      </section>
+      <section class='module timer'>
+        <h2 style='margin:0'>Rest Timer</h2>
+        <button class='pill' id='timerBtn'>Start 00:45</button>
+      </section>
+      <section class='module'>
+        <h2>Coach Notes</h2>
+        <textarea placeholder='How did this set feel? e.g. left knee cave on set 2'></textarea>
+      </section>
+      <section class='module'>
+        <h2>Quick Swap</h2>
+        <button id='swapOpen2' class='swap'>Need no-knee-pressure alternative? Tap to swap.</button>
+      </section>
+    </main>
+    <div class='actions'>
+      <button class='btn btn-primary'>Start Exercise</button>
+      <button class='btn'>Mark Complete</button>
+    </div>
+  </div>
+
+  <dialog id='swapSheet'>
+    <h3>Swap Exercise</h3>
+    <button class='sheet-item' data-name='Glute Bridge'>Glute Bridge • low knee load</button>
+    <button class='sheet-item' data-name='Step-Up'>Step-Up • balance focused</button>
+    <button class='sheet-item' data-name='Split Squat Hold'>Split Squat Hold • tempo control</button>
+    <form method='dialog'><button class='sheet-item'>Cancel</button></form>
+  </dialog>
+
+  <script>
+    const setContainer = document.getElementById('sets');
+    const sets = [false, false, false];
+    function renderSets() {
+      setContainer.innerHTML = '';
+      sets.forEach((done, i) => {
+        const row = document.createElement('div');
+        row.className = 'set-row';
+        row.innerHTML = <strong>Set </strong><span class='pill'>10 reps</span><span class='pill'>BW</span><button class='pill ' data-i=''></button>;
+        setContainer.appendChild(row);
+      });
+    }
+    renderSets();
+    setContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-i]');
+      if (!btn) return;
+      const i = Number(btn.dataset.i);
+      sets[i] = !sets[i];
+      renderSets();
+    });
+
+    const timerBtn = document.getElementById('timerBtn');
+    let remaining = 45, ticker = null;
+    timerBtn.addEventListener('click', () => {
+      if (ticker) return;
+      ticker = setInterval(() => {
+        remaining -= 1;
+        const sec = String(remaining % 60).padStart(2, '0');
+        timerBtn.textContent = Rest 00:;
+        if (remaining <= 0) {
+          clearInterval(ticker);
+          ticker = null;
+          timerBtn.textContent = 'Done';
+          remaining = 45;
+        }
+      }, 1000);
+    });
+
+    const swapSheet = document.getElementById('swapSheet');
+    const exerciseName = document.getElementById('exerciseName');
+    document.getElementById('swapOpen').addEventListener('click', () => swapSheet.showModal());
+    document.getElementById('swapOpen2').addEventListener('click', () => swapSheet.showModal());
+    swapSheet.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-name]');
+      if (!item) return;
+      exerciseName.textContent = item.dataset.name;
+      swapSheet.close();
+    });
+  </script>
+</body>
+</html>

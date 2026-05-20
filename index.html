@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>Glow Workout Detail Screens</title>
+  <style>
+    :root {
+      --bg: oklch(99% 0.002 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(18% 0.012 250);
+      --muted: oklch(54% 0.012 250);
+      --border: oklch(92% 0.005 250);
+      --accent: oklch(58% 0.18 255);
+      --ok: oklch(70% 0.14 150);
+      --warn: oklch(78% 0.14 85);
+      --danger: oklch(62% 0.2 25);
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--fg);
+      background: linear-gradient(160deg, oklch(98.8% 0.004 240), oklch(96.5% 0.01 248));
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { font-family: var(--font-display); letter-spacing: -0.02em; margin: 0 0 8px; }
+    p { margin: 0 0 28px; color: var(--muted); }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    a.card {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 20px; padding: 20px;
+    }
+    .kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    h2 { margin: 6px 0 8px; font-size: 24px; letter-spacing: -0.02em; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class='wrap'>
+    <h1>Glow Workout Detail Prototype</h1>
+    <p>Teen-focused, high-fidelity workout-detail screen in two native variants.</p>
+    <section class='grid'>
+      <a class='card' href='workout-detail-ios.html'>
+        <div class='kicker'>iOS Variant</div>
+        <h2>Workout Detail (iPhone)</h2>
+        <ul>
+          <li>44px+ hit targets and iOS nav patterns</li>
+          <li>Set tracking + rest timer + notes</li>
+          <li>Swap exercise sheet interaction</li>
+        </ul>
+      </a>
+      <a class='card' href='workout-detail-android.html'>
+        <div class='kicker'>Android Variant</div>
+        <h2>Workout Detail (Pixel)</h2>
+        <ul>
+          <li>Material-style bottom actions and 48dp taps</li>
+          <li>Set tracking + rest timer + notes</li>
+          <li>Swap exercise bottom sheet interaction</li>
+        </ul>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

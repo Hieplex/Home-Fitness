@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>Workout Detail - Android</title>
+  <style>
+    :root {
+      --bg: oklch(99% 0.002 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(18% 0.012 250);
+      --muted: oklch(54% 0.012 250);
+      --border: oklch(92% 0.005 250);
+      --accent: oklch(58% 0.18 255);
+      --ok: oklch(70% 0.14 150);
+      --font-display: 'Segoe UI', Roboto, system-ui, sans-serif;
+      --font-body: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(180deg, oklch(98% 0.01 248), var(--bg)); font-family: var(--font-body); color: var(--fg); }
+    .phone { width: 412px; min-height: 900px; margin: 12px auto; border: 1px solid #d0d4db; border-radius: 34px; overflow: hidden; background: #fff; position: relative; }
+    .status { height: 30px; display: flex; justify-content: space-between; padding: 8px 16px 0; color: var(--muted); font-size: 12px; }
+    .appbar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 4px 10px 10px; border-bottom: 1px solid var(--border); }
+    .icon { width: 48px; height: 48px; border: none; background: transparent; font-size: 22px; }
+    .title { font: 700 19px/1.1 var(--font-display); letter-spacing: -0.01em; }
+    .content { padding: 14px 14px 154px; }
+    .hero { border: 1px solid var(--border); border-radius: 20px; padding: 14px; background: #fff; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; font-weight: 700; }
+    h1 { margin: 6px 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--border); border-radius: 999px; padding: 7px 10px; font-size: 12px; }
+    .module { margin-top: 12px; border: 1px solid var(--border); border-radius: 18px; padding: 12px; }
+    .module h2 { margin: 0 0 8px; font-size: 16px; }
+    .set-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 7px; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: 8px; margin-bottom: 8px; }
+    .btn-mini { min-height: 38px; border: 1px solid var(--border); border-radius: 999px; background: #fff; padding: 6px 10px; font-size: 12px; }
+    .done { background: color-mix(in oklch, var(--ok) 12%, white); border-color: color-mix(in oklch, var(--ok) 26%, white); }
+    .timer { display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+    .input { width: 100%; min-height: 88px; border-radius: 12px; border: 1px solid var(--border); padding: 10px; resize: none; font: 400 14px var(--font-body); }
+    .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 12px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action { min-height: 52px; border-radius: 14px; border: 1px solid var(--border); background: #fff; font-weight: 700; }
+    .primary { background: var(--accent); color: #fff; border: none; }
+    .sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 412px; border: 1px solid var(--border); border-radius: 18px 18px 0 0; background: #fff; padding: 10px 12px 18px; transform: translateY(110%); transition: transform .22s ease; }
+    .sheet.open { transform: translateY(0); }
+    .sheet-item { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--border); margin: 6px 0; background: #fff; text-align: left; padding: 0 12px; }
+  </style>
+</head>
+<body>
+  <div class='phone'>
+    <div class='status'><span>9:41</span><span>VoLTE 84%</span></div>
+    <header class='appbar'>
+      <button class='icon' aria-label='Back'>?</button>
+      <div class='title'>Workout Detail</div>
+      <button class='icon' id='swapBtn' aria-label='Swap'>?</button>
+    </header>
+    <main class='content'>
+      <section class='hero'>
+        <div class='kicker'>Leg Day</div>
+        <h1 id='name'>Reverse Lunge</h1>
+        <p class='sub'>3 sets x 10 reps. Keep hips square and track knee over toes.</p>
+        <div class='chips'><span class='chip'>No equipment</span><span class='chip'>Beginner+</span><span class='chip'>~8 min</span></div>
+      </section>
+      <section class='module'>
+        <h2>Set Progress</h2>
+        <div id='setRows'></div>
+      </section>
+      <section class='module timer'>
+        <h2 style='margin:0'>Rest</h2>
+        <button class='btn-mini' id='rest'>Start 00:45</button>
+      </section>
+      <section class='module'>
+        <h2>Form Notes</h2>
+        <textarea class='input' placeholder='Log what felt hard and what to fix next set'></textarea>
+      </section>
+      <section class='module'>
+        <h2>Alternative Move</h2>
+        <button id='swapBtn2' class='sheet-item'>Swap if knee discomfort</button>
+      </section>
+    </main>
+    <footer class='bottom'>
+      <button class='action'>Mark Complete</button>
+      <button class='action primary'>Start Set</button>
+    </footer>
+  </div>
+
+  <aside id='sheet' class='sheet' aria-hidden='true'>
+    <button class='sheet-item pick' data-name='Glute Bridge'>Glute Bridge</button>
+    <button class='sheet-item pick' data-name='Static Split Squat'>Static Split Squat</button>
+    <button class='sheet-item pick' data-name='Wall Sit'>Wall Sit</button>
+    <button class='sheet-item' id='closeSheet'>Cancel</button>
+  </aside>
+
+  <script>
+    const setRows = document.getElementById('setRows');
+    const state = [false, false, false];
+    function draw() {
+      setRows.innerHTML = state.map((done, i) => <div class='set-row'><strong>Set </strong><span class='btn-mini'>10 reps</span><span class='btn-mini'>RPE 7</span><button class='btn-mini ' data-i=''></button></div>).join('');
+    }
+    draw();
+    setRows.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i]');
+      if (!b) return;
+      const i = Number(b.dataset.i);
+      state[i] = !state[i];
+      draw();
+    });
+
+    let t = null, s = 45;
+    const rest = document.getElementById('rest');
+    rest.addEventListener('click', () => {
+      if (t) return;
+      t = setInterval(() => {
+        s -= 1;
+        rest.textContent = Rest 00:;
+        if (s === 0) {
+          clearInterval(t); t = null; s = 45; rest.textContent = 'Done';
+        }
+      }, 1000);
+    });
+
+    const sheet = document.getElementById('sheet');
+    const open = () => { sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); };
+    const close = () => { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); };
+    document.getElementById('swapBtn').addEventListener('click', open);
+    document.getElementById('swapBtn2').addEventListener('click', open);
+    document.getElementById('closeSheet').addEventListener('click', close);
+    sheet.addEventListener('click', (e) => {
+      const pick = e.target.closest('.pick');
+      if (!pick) return;
+      document.getElementById('name').textContent = pick.dataset.name;
+      close();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Home Fitness",
+    "slug": "home-fitness",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "homefitness",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sir.homefitness"
+    },
+    "android": {
+      "versionCode": 1,
+      "package": "com.sir.homefitness",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F8FF"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite"
+    ]
+  }
+}

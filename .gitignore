@@ -1,0 +1,13 @@
+node_modules/
+.expo/
+dist/
+web-build/
+backups/
+qa/
+npm-debug.*
+*.log
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision

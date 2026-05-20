@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "Glow Workout Detail Screens",
+  "entry": "glow-workout-detail-launcher.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-05-17T13:37:05.244Z",
+  "updatedAt": "2026-05-17T13:37:05.252Z",
+  "metadata": {
+    "identifier": "glow-workout-detail-launcher",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}
